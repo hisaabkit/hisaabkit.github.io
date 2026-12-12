@@ -190,7 +190,9 @@ $('buy').onclick = async () => {
     if (!RZP_URL) { note(T('soon')); return; }
     saveDraft(); ls.set('nv_pending', String(Date.now()));
     track('track', 'InitiateCheckout', { value: 99, currency: 'INR', content_name: cur.id });
-    location.href = RZP_URL; return;
+    const pb = document.querySelector('#rzpBtn .PaymentButton');
+    if (pb) pb.click(); else location.href = RZP_URL; // popup on same page; fallback to Razorpay page
+    return;
   }
   const b = $('buy'); b.disabled = true; $('bar').style.display = 'block'; $('result').style.display = 'none'; status(T('making'));
   try {
