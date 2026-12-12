@@ -1,5 +1,5 @@
 'use strict';
-const RZP_URL = ''; // Razorpay payment page (₹99), filled after it is published
+const RZP_URL = 'https://rzp.io/rzp/nimantran-video'; // Razorpay payment page (₹99), filled after it is published
 const $ = (id) => document.getElementById(id);
 const TPL = window.TEMPLATES, byId = Object.fromEntries(TPL.map((t) => [t.id, t]));
 const ua = navigator.userAgent, inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(ua), android = /Android/i.test(ua);
