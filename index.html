@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>किराना हिसाब किट - स्टॉक, उधार, बिल, मुनाफ़ा | Hisaab Kit</title>
+<meta name="description" content="किराना दुकान के लिए हिंदी Google Sheet: स्टॉक अलर्ट, उधार खाता, WhatsApp रिमाइंडर, बिल, रोज़ का हिसाब। ₹299 एक बार।">
+<meta property="og:title" content="किराना हिसाब किट - ₹299">
+<meta property="og:description" content="स्टॉक, उधार, बिल, मुनाफ़ा - सब एक हिंदी Google Sheet में। मोबाइल पर चलती है।">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="logo.png">
+<style>
+:root{--g:#1f6b40;--g2:#2e7d4f;--r:#c62828;--bg:#fff8e6;--ink:#222;--mut:#555;--line:#e3dcc8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Hind",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px;padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:58px}
+header img{width:34px;height:34px;border-radius:8px}
+header b{font-size:19px}
+header a.wa{margin-left:auto;font-size:14px;text-decoration:none;color:var(--g);border:1.5px solid var(--g);padding:5px 10px;border-radius:20px;font-weight:600}
+.pill{display:inline-block;background:var(--g);color:#fff;font-weight:700;padding:5px 14px;border-radius:30px;font-size:15px}
+h1{font-size:31px;line-height:1.25;margin:14px 0 8px}
+h1 em{font-style:normal;color:var(--r)}
+h2{font-size:25px;line-height:1.3;margin:0 0 14px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:18px}
+.hero{padding:26px 0 10px;text-align:center}
+.btn{display:block;width:100%;background:var(--r);color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:21px;padding:15px 18px;border-radius:12px;box-shadow:0 4px 0 #8e1c1c;border:0;cursor:pointer}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8e1c1c}
+.btn small{display:block;font-weight:500;font-size:14px;opacity:.95}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;color:var(--mut);margin:10px 0 0}
+section{padding:30px 0}
+section.alt{background:#fff}
+/* phone mock */
+.phone{background:#222;border-radius:30px;padding:12px;max-width:380px;margin:18px auto;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.screen{background:#fff;border-radius:20px;overflow:hidden}
+.bar{background:var(--g);color:#fff;font-weight:700;padding:10px 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.bar span{font-weight:500;font-size:12px;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--g2);color:#fff;font-weight:600;padding:7px 6px;text-align:left}
+td{padding:7px 6px;border-bottom:1px solid #eee;text-align:left}
+td.n,th.n{text-align:right}
+tr.low td{background:#ffd3d6}
+tr.flash td{animation:fl 1s ease}
+@keyframes fl{0%{background:#ff8a8f}100%{background:#ffd3d6}}
+.st{white-space:nowrap}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.demoNote{font-size:13px;color:#fff;background:var(--r);display:inline-block;padding:3px 9px;border-radius:12px;margin-top:8px}
+/* features */
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 18px}
+section.alt .feat{background:var(--bg)}
+.feat h3{margin:0 0 4px;font-size:20px}
+.feat p{margin:0 0 10px;color:var(--mut)}
+.mini{border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff}
+.wabtn{display:inline-block;background:#25d366;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+.tot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
+.tot div{background:#f3faf5;border-radius:8px;padding:8px;text-align:center;font-size:13px;color:var(--mut)}
+.tot b{display:block;font-size:18px;color:var(--ink)}
+.tot div.p{background:var(--g);color:#e8f5ec}
+.tot div.p b{color:#fff}
+/* list */
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px dashed var(--line)}
+ul.ticks li:before{content:"✓";position:absolute;left:4px;top:7px;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;text-align:center;line-height:20px;font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 16px 50px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;text-align:center;line-height:36px;font-size:18px}
+.steps b{display:block}
+.cmp{width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cmp td,.cmp th{padding:9px 8px;font-size:15px}
+.cmp th{background:#444}
+.cmp td.y{color:var(--g);font-weight:700}
+.cmp td.x{color:#999}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+section.alt details{background:var(--bg)}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--mut)}
+.price{background:#fff;border:2px solid var(--g);border-radius:18px;padding:22px 18px;text-align:center}
+.price .amt{font-size:52px;font-weight:800;color:var(--r);line-height:1}
+.price ul{text-align:left;margin:16px 0}
+footer{font-size:13px;color:var(--mut);text-align:center;padding:24px 0 10px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:9;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.sticky .btn{font-size:18px;padding:12px}
+.sticky .p{font-weight:800;font-size:22px;color:var(--r);white-space:nowrap}
+.sticky .p small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+@media(min-width:700px){h1{font-size:40px}}
+</style>
+<!-- Meta Pixel: put the pixel ID here (empty = off) -->
+<script>
+var PIXEL_ID="";
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Kirana Hisaab Kit',value:299,currency:'INR'});}
+</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <img src="logo.png" alt="">
+  <b>Hisaab Kit</b>
+  <a class="wa" href="https://wa.me/918849703879?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%95%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%AC%20%E0%A4%95%E0%A4%BF%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2%20%E0%A4%B9%E0%A5%88" target="_blank" rel="noopener">💬 सवाल पूछें</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="pill">किराना दुकान वालों के लिए</span>
+  <h1>माल खत्म होने से पहले <em>लाल अलर्ट</em></h1>
+  <p class="sub">स्टॉक, महीने का मुनाफ़ा, उधार, बिल, सप्लायर - पूरी दुकान का हिसाब एक हिंदी Google Sheet में। <b>मोबाइल पर चलती है।</b></p>
+
+  <div class="phone"><div class="screen">
+    <div class="bar">स्टॉक रजिस्टर <span>Google Sheets</span></div>
+    <table id="demo">
+      <tr><th>सामान</th><th class="n">अभी</th><th>हालत</th></tr>
+      <tr id="r0"><td>चावल</td><td class="n"><b id="v0">32</b> kg</td><td class="st" id="s0">✅ ठीक</td></tr>
+      <tr><td>चीनी</td><td class="n"><b>40</b> kg</td><td class="st">✅ ठीक</td></tr>
+      <tr class="low"><td>सरसों तेल</td><td class="n"><b>8</b> L</td><td class="st">⚠️ मंगवाएं</td></tr>
+      <tr><td>तूर दाल</td><td class="n"><b>25</b> kg</td><td class="st">✅ ठीक</td></tr>
+      <tr><td>बिस्किट</td><td class="n"><b>80</b> पैकेट</td><td class="st">✅ ठीक</td></tr>
+    </table>
+  </div></div>
+  <div class="demoNote" id="dn">चावल बिक रहा है... 25 kg से कम होते ही लाइन लाल</div>
+
+  <div style="margin-top:20px">
+    <a class="btn buy" href="https://rzp.io/rzp/kirana-hisaab-kit">₹299 में अभी लें<small>एक बार का पेमेंट • तुरंत शीट मिलेगी</small></a>
+  </div>
+  <div class="trust"><span>🔒 Razorpay से सुरक्षित पेमेंट</span><span>📱 UPI / कार्ड</span><span>🚫 कोई महीने की फीस नहीं</span></div>
+</div></div>
+
+<section class="alt"><div class="wrap">
+  <h2>शीट में क्या-क्या है?</h2>
+  <p class="sub">नीचे असली शीट जैसा ही दिखेगा (उदाहरण के नाम और आंकड़े)।</p>
+
+  <div class="feat">
+    <h3>📦 1. स्टॉक रजिस्टर + लाल अलर्ट</h3>
+    <p>खरीदा और बेचा लिखिए - बचा हुआ माल अपने आप। जो माल कम है, उसकी लाइन लाल हो जाती है।</p>
+    <div class="mini"><table>
+      <tr><th>सामान</th><th class="n">खरीदा</th><th class="n">बेचा</th><th class="n">अभी</th><th>हालत</th></tr>
+      <tr class="low"><td>चावल</td><td class="n">150</td><td class="n">130</td><td class="n"><b>20</b></td><td class="st">⚠️ मंगवाएं</td></tr>
+      <tr><td>चीनी</td><td class="n">110</td><td class="n">70</td><td class="n"><b>40</b></td><td class="st">✅ ठीक</td></tr>
+      <tr class="low"><td>सरसों तेल</td><td class="n">30</td><td class="n">22</td><td class="n"><b>8</b></td><td class="st">⚠️ मंगवाएं</td></tr>
+    </table></div>
+  </div>
+
+  <div class="feat">
+    <h3>💰 2. रोज़ का हिसाब + महीने का मुनाफ़ा</h3>
+    <p>रोज़ की नकद और UPI बिक्री, खर्चा लिखिए। ऊपर पूरे महीने का जोड़ और अनुमानित मुनाफ़ा अपने आप।</p>
+    <div class="mini">
+      <div class="tot"><div>कुल बिक्री<b>₹1,62,400</b></div><div>कुल खर्चा<b>₹8,200</b></div><div class="p">मुनाफ़ा<b>₹16,160</b></div></div>
+      <table>
+        <tr><th>तारीख</th><th class="n">नकद</th><th class="n">UPI</th><th class="n">कुल</th></tr>
+        <tr><td>7 दिसं</td><td class="n">3,200</td><td class="n">2,100</td><td class="n"><b>5,300</b></td></tr>
+        <tr><td>8 दिसं</td><td class="n">3,350</td><td class="n">2,190</td><td class="n"><b>5,540</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="feat">
+    <h3>📒 3. उधार खाता + WhatsApp रिमाइंडर</h3>
+    <p>हर ग्राहक का बाकी पैसा अपने आप जुड़ता है। एक बटन दबाइए - WhatsApp पर याद दिलाने का मैसेज तैयार।</p>
+    <div class="mini"><table>
+      <tr><th>ग्राहक</th><th class="n">बाकी</th><th></th></tr>
+      <tr><td>रमेश भाई</td><td class="n"><b>₹1,600</b></td><td><span class="wabtn">📲 याद दिलाएं</span></td></tr>
+      <tr><td>अनिल</td><td class="n"><b>₹300</b></td><td><span class="wabtn">📲 याद दिलाएं</span></td></tr>
+      <tr><td>सीता बेन</td><td class="n"><b>₹0</b></td><td></td></tr>
+    </table></div>
+  </div>
+
+  <div class="feat">
+    <h3>🧾 4. बिल / रसीद</h3>
+    <p>सामान, मात्रा, रेट लिखिए - रकम और कुल अपने आप। प्रिंट कीजिए या एक बटन से ग्राहक को WhatsApp पर भेजिए।</p>
+    <div class="mini"><table>
+      <tr><th>सामान</th><th class="n">मात्रा</th><th class="n">रेट</th><th class="n">रकम</th></tr>
+      <tr><td>चावल</td><td class="n">5</td><td class="n">42</td><td class="n">210</td></tr>
+      <tr><td>तूर दाल</td><td class="n">2</td><td class="n">118</td><td class="n">236</td></tr>
+      <tr><td colspan="3"><b>कुल</b> &nbsp;<span class="wabtn">📲 बिल भेजें</span></td><td class="n"><b>₹446</b></td></tr>
+    </table></div>
+  </div>
+
+  <div class="feat">
+    <h3>🚚 5. सप्लायर खाता</h3>
+    <p>किस सप्लायर का कितना माल आया, कितना पैसा दिया, कितना देना बाकी - अपने आप।</p>
+    <div class="mini"><table>
+      <tr><th>सप्लायर</th><th class="n">कुल बिल</th><th class="n">दिया</th><th class="n">बाकी</th></tr>
+      <tr><td>अग्रवाल ट्रेडर्स</td><td class="n">8,000</td><td class="n">7,000</td><td class="n"><b>1,000</b></td></tr>
+      <tr><td>शर्मा होलसेल</td><td class="n">4,500</td><td class="n">4,500</td><td class="n"><b>0</b></td></tr>
+    </table></div>
+  </div>
+  <p class="cap">+ ग्राहक लिस्ट और "शुरू करें" पेज - हिंदी में आसान निर्देश।</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>डायरी और कैलकुलेटर से बेहतर क्यों?</h2>
+  <table class="cmp">
+    <tr><th></th><th>डायरी</th><th>हिसाब किट</th></tr>
+    <tr><td>जोड़-घटाव</td><td class="x">हाथ से, गलती का डर</td><td class="y">अपने आप</td></tr>
+    <tr><td>कम माल की खबर</td><td class="x">खत्म होने के बाद</td><td class="y">पहले ही लाल अलर्ट</td></tr>
+    <tr><td>महीने का मुनाफ़ा</td><td class="x">पता नहीं चलता</td><td class="y">ऊपर लिखा मिलता है</td></tr>
+    <tr><td>उधार की याद</td><td class="x">फोन करके बोलना</td><td class="y">WhatsApp मैसेज तैयार</td></tr>
+    <tr><td>डायरी खो जाए / भीग जाए</td><td class="x">सब गया</td><td class="y">Google में सुरक्षित</td></tr>
+  </table>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>कैसे मिलेगी?</h2>
+  <ol class="steps">
+    <li><b>₹299 पेमेंट करें</b>UPI (PhonePe, GPay, Paytm) या कार्ड से। Razorpay का सुरक्षित पेज।</li>
+    <li><b>तुरंत शीट खुलेगी</b>पेमेंट होते ही "Make a copy" वाला पेज खुलेगा। बटन दबाइए - शीट आपके Google अकाउंट में आ जाएगी।</li>
+    <li><b>मोबाइल पर इस्तेमाल करें</b>Google Sheets ऐप में खोलिए (ज़्यादातर फोन में पहले से होता है)। उदाहरण के आंकड़े मिटाकर अपना हिसाब लिखना शुरू करें।</li>
+  </ol>
+  <p class="cap">लिंक खो गया या कोई दिक्कत? WhatsApp करें - हम मदद करेंगे।</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>अक्सर पूछे जाने वाले सवाल</h2>
+  <details><summary>क्या मुझे कंप्यूटर चाहिए?</summary><p>नहीं। मोबाइल पर Google Sheets ऐप में पूरी तरह चलती है। कंप्यूटर हो तो उस पर भी चलेगी।</p></details>
+  <details><summary>Gmail / Google अकाउंट चाहिए?</summary><p>हाँ। जो Gmail आपके फोन में Play Store के लिए है, वही काफ़ी है।</p></details>
+  <details><summary>क्या हर महीने पैसे देने होंगे?</summary><p>नहीं। ₹299 सिर्फ़ एक बार। शीट हमेशा आपकी रहेगी।</p></details>
+  <details><summary>मेरा हिसाब कौन देख सकता है?</summary><p>सिर्फ़ आप। शीट की कॉपी आपके अपने Google अकाउंट में बनती है - हम उसे नहीं देख सकते।</p></details>
+  <details><summary>इंटरनेट न हो तो?</summary><p>Google Sheets ऐप में ऑफ़लाइन चालू करके बिना नेट के भी लिख सकते हैं; नेट आते ही सेव हो जाता है।</p></details>
+  <details><summary>Excel में चलेगी?</summary><p>यह Google Sheet के लिए बनी है (मोबाइल के लिए सबसे आसान)। Google Sheets से Excel फ़ाइल भी डाउनलोड कर सकते हैं।</p></details>
+  <details><summary>पेमेंट के बाद शीट न खुले तो?</summary><p>ऊपर "सवाल पूछें" से WhatsApp करें या hisaabkit.help@gmail.com पर मेल करें - पेमेंट की जानकारी भेजें, हम लिंक भेज देंगे।</p></details>
+</div></section>
+
+<section class="alt" id="buy"><div class="wrap">
+  <div class="price">
+    <span class="pill">किराना हिसाब किट</span>
+    <div style="margin:14px 0 4px" class="amt">₹299</div>
+    <div style="color:var(--mut)">एक बार का पेमेंट • कोई महीने की फीस नहीं</div>
+    <ul class="ticks">
+      <li>स्टॉक रजिस्टर + कम माल पर लाल अलर्ट</li>
+      <li>रोज़ की बिक्री + महीने का मुनाफ़ा</li>
+      <li>उधार खाता + WhatsApp रिमाइंडर</li>
+      <li>बिल / रसीद - प्रिंट या WhatsApp</li>
+      <li>सप्लायर खाता</li>
+      <li>पूरी तरह हिंदी में, मोबाइल पर</li>
+    </ul>
+    <a class="btn buy" href="https://rzp.io/rzp/kirana-hisaab-kit">₹299 में अभी लें<small>पेमेंट के तुरंत बाद शीट</small></a>
+    <div class="trust"><span>🔒 Razorpay सुरक्षित पेमेंट</span><span>📱 UPI / कार्ड</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Hisaab Kit • संपर्क: <a href="mailto:hisaabkit.help@gmail.com">hisaabkit.help@gmail.com</a> • WhatsApp: <a href="https://wa.me/918849703879" target="_blank" rel="noopener">+91 88497 03879</a><br>
+  Google Sheets, Google LLC का ट्रेडमार्क है। यह Google का प्रोडक्ट नहीं है।
+</div></footer>
+
+<div class="sticky" id="sticky"><div class="in">
+  <div class="p">₹299<small>एक बार</small></div>
+  <a class="btn buy" href="https://rzp.io/rzp/kirana-hisaab-kit">अभी लें →</a>
+</div></div>
+
+<script>
+// buy click -> pixel InitiateCheckout
+document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){
+  if(window.fbq)fbq('track','InitiateCheckout',{value:299,currency:'INR'});
+});});
+// sticky bar after hero
+var st=document.getElementById('sticky'),buy=document.getElementById('buy');
+function onS(){var y=window.scrollY,h=buy.getBoundingClientRect();st.classList.toggle('on',y>520&&!(h.top<window.innerHeight&&h.bottom>0));}
+window.addEventListener('scroll',onS,{passive:true});onS();
+// hero demo: rice stock drops, turns red at <=25
+(function(){var v=document.getElementById('v0'),r=document.getElementById('r0'),s=document.getElementById('s0'),dn=document.getElementById('dn'),n=32;
+function tick(){
+  n-=1;
+  if(n<18){n=32;r.className='';s.textContent='✅ ठीक';dn.textContent='चावल बिक रहा है... 25 kg से कम होते ही लाइन लाल';}
+  v.textContent=n;
+  if(n<=25&&!r.classList.contains('low')){r.className='low flash';s.textContent='⚠️ मंगवाएं';dn.textContent='⚠️ चावल कम है - समय पर मंगवाएं!';}
+}
+setInterval(tick,700);})();
+</script>
+</body>
+</html>
