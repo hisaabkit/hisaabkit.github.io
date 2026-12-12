@@ -19,6 +19,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');fbq('track','ViewContent',{content_
 <style>
 :root{--red:#8c1022;--gold:#e0a526;--cream:#fff8ec;--ink:#2a1a12;--green:#1f8a4c}
 *{box-sizing:border-box}body{margin:0;font-family:"Tiro Devanagari Hindi","Noto Serif Gujarati","Noto Serif Gurmukhi","Noto Serif Bengali",serif;background:var(--cream);color:var(--ink);font-size:18px;line-height:1.5}
+html,body{overflow-x:hidden;max-width:100%}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #f0dcc0;position:sticky;top:0;z-index:5}
 .logo{font-family:"Yatra One",serif;font-size:21px;color:var(--red);white-space:nowrap}.logo span{color:var(--gold)}
 .hr{display:flex;gap:6px;align-items:center}
@@ -34,8 +35,9 @@ select{font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid #e3c9a6;bo
 .btn.gold{background:linear-gradient(#f6c75a,#d8951c);color:#3a1600}.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red)}
 .btn:disabled{opacity:.6}
 h2{scroll-margin-top:70px;font-family:"Yatra One",serif;font-weight:400;color:var(--red);font-size:26px;margin:28px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .card{background:#fff;border:2px solid #f0dcc0;border-radius:12px;padding:6px;cursor:pointer;text-align:center;font-size:15px}
+.card{display:flex;flex-direction:column;min-width:0}.card .lb{flex:1;min-height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.2;margin-top:5px;font-size:14px;font-weight:600;color:#5a1a2a;overflow-wrap:break-word}
 .card canvas{width:100%;aspect-ratio:9/16;border-radius:8px;display:block;background:#300}
 .card.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,138,76,.25)}
 .editor{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
@@ -70,10 +72,10 @@ footer{text-align:center;padding:30px 16px 90px;font-size:13px;color:#7a6050}
  .hero{padding-top:14px}.hero h1{font-size:26px}.heroR{order:-1}.heroR canvas{width:180px;height:320px}
  .logo{font-size:18px}
  .evrow{grid-template-columns:1fr 1fr auto;}.evrow input:first-child{grid-column:1/-1}
- .grid{grid-template-columns:repeat(3,1fr);gap:8px}.card{font-size:13px;padding:4px}
+ .grid{grid-template-columns:repeat(3,1fr);gap:8px}.card{font-size:13px;padding:4px}.card .lb{font-size:12.5px}
  h2{font-size:23px}
 }
-@media(max-width:380px){.help{font-size:0;padding:4px 8px}.help:before{content:"💬";font-size:18px}select{font-size:14px;padding:5px}}
+@media(max-width:380px){.card .lb{font-size:11px;overflow-wrap:anywhere}.help{font-size:0;padding:4px 8px}.help:before{content:"💬";font-size:18px}select{font-size:14px;padding:5px}}
 </style>
 </head>
 <body>

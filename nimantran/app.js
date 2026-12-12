@@ -60,7 +60,7 @@ function buildGrid() {
     const cv = document.createElement('canvas'); cv.width = 180; cv.height = 320;
     NV.drawFrame(bigG, t, Object.assign(SAMPLE(t.id, data.lang), { lang: data.lang }), 5.6, {});
     cv.getContext('2d').drawImage(big, 0, 0, 180, 320);
-    c.append(cv, document.createTextNode(t.emoji + ' ' + L.cards[t.id]));
+    const lb = document.createElement('span'); lb.className = 'lb'; lb.textContent = L.cards[t.id]; c.append(cv, lb);
     c.onclick = () => {
       if (cur.id !== t.id) { cur = t; data = newData(t, data.lang); saveDraft(); buildForm(); buildOptions(); }
       markSel(); stopPreview(); drawStill(); $('make').scrollIntoView({ behavior: 'smooth' });
