@@ -232,3 +232,11 @@ $('eBuy').onclick = () => { $('pv').scrollIntoView({ behavior: 'smooth', block: 
   if (had && (location.hash === '#make' || paid())) { $('make').scrollIntoView(); if (paid()) status(T('paidMsg')); }
   window.NV_READY = true;
 })();
+
+// ---------- funnel steps (fire once each) ----------
+(() => {
+  const once = {}; const step = (n, p) => { if (once[n]) return; once[n] = 1; track('trackCustom', n, p || {}); };
+  $('grid').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) step('DesignPicked', { template: c.dataset.id }); });
+  document.addEventListener('input', (e) => { if (e.target.closest('.form')) step('FormEdited', { template: cur.id }); }, true);
+  addEventListener('scroll', () => { const h = document.documentElement; if (h.scrollTop + innerHeight > h.scrollHeight * 0.5) step('Scroll50'); }, { passive: true });
+})();
